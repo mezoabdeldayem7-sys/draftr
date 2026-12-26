@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#14243b">
+<title>Draftr | إدارة أعمالك</title>
+<link rel="stylesheet" href="styles.css?v=3">
+</head>
+<body>
+
+<div class="boot" id="boot"><div class="spinner"></div> جارٍ التحميل…</div>
+
+<!-- ============ AUTH ============ -->
+<main class="auth-screen" id="authView" hidden dir="rtl">
+  <div class="auth-card">
+    <div class="auth-brand"><span>D</span><div><b>Draftr</b><small>Business Suite</small></div></div>
+    <div class="auth-intro">
+      <h1 id="authTitle">مرحباً بعودتك</h1>
+      <p id="authSub">سجّل الدخول إلى مساحة عمل شركتك.</p>
+    </div>
+    <form class="auth-form" id="authForm">
+      <label id="companyWrap" hidden>اسم الشركة
+        <div class="auth-input"><i data-lucide="building-2"></i><input id="fCompany" placeholder="اسم شركتك" minlength="2"></div>
+      </label>
+      <label>البريد الإلكتروني
+        <div class="auth-input"><i data-lucide="mail"></i><input id="fEmail" type="email" autocomplete="email" placeholder="name@company.com" required></div>
+      </label>
+      <label>كلمة المرور
+        <div class="auth-input"><i data-lucide="lock-keyhole"></i><input id="fPassword" type="password" autocomplete="current-password" minlength="6" placeholder="6 أحرف على الأقل" required></div>
+      </label>
+      <div class="auth-message" id="authMessage" role="alert" hidden></div>
+      <button class="primary-btn auth-submit" id="authSubmit" type="submit">تسجيل الدخول <i data-lucide="arrow-left"></i></button>
+    </form>
+    <div class="auth-switch"><span id="switchText">ليس لديك حساب؟</span> <button type="button" id="switchMode">إنشاء حساب</button></div>
+    <small class="auth-note">بيانات كل شركة معزولة بصلاحيات مساحة العمل الخاصة بها.</small>
+  </div>
+</main>
+
+
+<!-- ============ SET PASSWORD (invited) ============ -->
+<main class="auth-screen" id="pwView" hidden dir="rtl">
+  <div class="auth-card">
+    <div class="auth-brand"><span>D</span><div><b>Draftr</b><small>Business Suite</small></div></div>
+    <div class="auth-intro"><h1>اختر كلمة المرور</h1><p>حسابك اتعمله دعوة من إدارة Draftr. حط كلمة المرور اللي تحبها وادخل على شركتك.</p></div>
+    <form class="auth-form" id="pwForm">
+      <label>كلمة المرور الجديدة
+        <div class="auth-input"><i data-lucide="lock-keyhole"></i><input id="pwNew" type="password" minlength="8" placeholder="8 أحرف على الأقل" required></div>
+      </label>
+      <div class="auth-message" id="pwMsg" hidden></div>
+      <button class="primary-btn auth-submit" id="pwSubmit" type="submit">حفظ ودخول <i data-lucide="arrow-left"></i></button>
+    </form>
+    <small class="auth-note">بعد الحفظ تدخل على مساحة عمل شركتك مباشرة.</small>
+  </div>
+</main>
+
+<!-- ============ APP ============ -->
+<main class="app-shell" id="appView" hidden dir="rtl">
+  <aside class="sidebar" id="sidebar">
+    <div class="brand">
+      <div class="brand-mark">D</div>
+      <div><strong>Draftr</strong><small>Business Suite</small></div>
+      <button class="mobile-close" id="closeMenu" aria-label="إغلاق"><i data-lucide="x"></i></button>
+    </div>
+    <button class="company-switch" id="companySwitch">
+      <div class="company-icon"><i data-lucide="building-2"></i></div>
+      <div class="company-meta"><b id="companyName">—</b><small id="companyRole">مساحة العمل</small></div>
+      <i data-lucide="chevron-down"></i>
+    </button>
+    <div class="nav-scroll" id="navList"></div>
+    <div class="sidebar-bottom">
+      <div class="upgrade-card">
+        <div class="upgrade-icon"><i data-lucide="sparkles"></i></div>
+        <b>ارتقِ بأعمالك مع Draftr</b>
+        <p>أضف مستخدمين وفروعًا وباقات أكثر.</p>
+      </div>
+      <div class="profile">
+        <div class="avatar" id="userAvatar">م</div>
+        <div class="profile-info"><b id="userEmail">—</b><small id="userRole">مدير النظام</small></div>
+        <button id="logoutBtn" title="خروج"><i data-lucide="log-out"></i></button>
+      </div>
+    </div>
+  </aside>
+
+  <section class="main-area">
+    <header class="topbar">
+      <div class="top-start">
+        <button class="icon-btn mobile-menu" id="openMenu" aria-label="القائمة"><i data-lucide="menu"></i></button>
+        <div class="breadcrumb"><span id="crumbRoot">مساحة العمل</span> <span>/</span> <b id="crumb">الرئيسية</b></div>
+      </div>
+      <div class="top-actions">
+        <div class="global-search"><i data-lucide="search"></i><input id="globalSearch" placeholder="ابحث في Draftr..."></div>
+        <button class="language-btn" id="langBtn"><i data-lucide="globe-2"></i><span id="langLabel">EN</span></button>
+        <button class="top-avatar" id="topAvatar">م</button>
+      </div>
+    </header>
+    <div class="page-content" id="pageContent"></div>
+  </section>
+
+  <button class="scrim" id="scrim" hidden aria-label="إغلاق"></button>
+</main>
+
+<div class="modal" id="modal" hidden>
+  <div class="modal-card">
+    <div class="modal-head"><h3 id="modalTitle">إضافة</h3><button class="icon-btn" id="modalClose"><i data-lucide="x"></i></button></div>
+    <form id="modalForm"><div class="modal-body" id="modalBody"></div>
+      <div class="modal-foot"><button type="button" class="outline-btn" id="modalCancel">إلغاء</button><button type="submit" class="primary-btn" id="modalSave">حفظ</button></div>
+    </form>
+  </div>
+</div>
+
+<script src="config.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
+<script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
+<script src="app.js?v=3"></script>
+</body>
+</html>
