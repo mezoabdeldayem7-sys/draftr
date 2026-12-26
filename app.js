@@ -657,6 +657,8 @@
     }
     $("#boot").hidden = true;
     $("#appView").hidden = false;
+    $("#authView").hidden = true;
+    $("#pwView").hidden = true;
     if (!ok && S.isAdmin) S.module = "platform";
     shellInfo();
     buildNav();
