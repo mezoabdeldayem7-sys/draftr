@@ -158,7 +158,7 @@
     var html = "";
     var extras = [];
     if (S.isAdmin) extras.push({ key: "platform", ar: "الشركات", en: "Companies", icon: "building-2" });
-    if (S.role === "owner" || S.role === "admin" || S.role === "manager") extras.push({ key: "members", ar: "الحسابات", en: "Accounts", icon: "user-plus" });
+    if (S.role === "owner" || S.role === "admin" || S.role === "manager") extras.push({ key: "members", ar: "المستخدمون", en: "Users", icon: "user-plus" });
     var order = ["main", "ops", "rel", "fin", "adm"];
     order.forEach(function (g) {
       html += '<div class="nav-caption' + (g === "main" ? "" : " lower") + '">' + (S.lang === "en" ? groupEn[g] : groups[g]) + "</div>";
@@ -579,7 +579,7 @@
   /* ---------- company members ---------- */
   async function renderMembers() {
     var c = client();
-    var m = { key: "members", ar: "الحسابات", en: "Accounts" };
+    var m = { key: "members", ar: "المستخدمون", en: "Users" };
     $("#crumb").textContent = label(m);
     $("#pageContent").innerHTML = heading(m, "") + '<div id="mbBody"><div class="empty-state">' + t("loading") + "</div></div>";
     icons();
