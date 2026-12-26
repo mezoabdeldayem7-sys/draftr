@@ -89,6 +89,17 @@ Deno.serve(async (req) => {
       return json({ ok: true, invite_link: inv.link });
     }
 
+
+    if (action === "recovery_link") {
+      const { data: pa } = await caller.from("platform_admins").select("user_id").eq("user_id", user.id).maybeSingle();
+      if (!pa) return json({ error: "مش صلاحية أدمن منصة" }, 403);
+      const email = String(body.email || "").trim().toLowerCase();
+      if (!email.includes("@")) return json({ error: "إيميل غير صحيح" }, 400);
+      const { data, error } = await admin.auth.admin.generateLink({ type: "recovery", email, options: { redirectTo: SITE } });
+      if (error || !data) return json({ error: error?.message ?? "تعذر إنشاء اللينك" }, 400);
+      return json({ ok: true, link: data.properties?.action_link ?? null });
+    }
+
     return json({ error: "unknown action" }, 400);
   } catch (e) {
     return json({ error: String((e as Error).message ?? e) }, 500);
