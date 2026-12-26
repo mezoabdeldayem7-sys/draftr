@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Draftr | إدارة المنصة</title>
+<link rel="stylesheet" href="styles.css?v=7">
+</head>
+<body>
+
+<div class="boot" id="boot"><div class="spinner"></div> جارٍ التحميل…</div>
+
+<!-- login -->
+<main class="auth-screen" id="authView" hidden dir="rtl">
+  <div class="auth-card">
+    <div class="auth-brand"><span>D</span><div><b>Draftr</b><small>Platform Admin</small></div></div>
+    <div class="auth-intro"><h1>دخول إدارة المنصة</h1><p>الصفحة دي لأدمن المنصة فقط.</p></div>
+    <form class="auth-form" id="authForm">
+      <label>البريد الإلكتروني
+        <div class="auth-input"><i data-lucide="mail"></i><input id="fEmail" type="email" autocomplete="email" required placeholder="name@company.com"></div>
+      </label>
+      <label>كلمة المرور
+        <div class="auth-input"><i data-lucide="lock-keyhole"></i><input id="fPassword" type="password" autocomplete="current-password" required placeholder="••••••••"></div>
+      </label>
+      <div class="auth-message" id="authMessage" hidden></div>
+      <button class="primary-btn auth-submit" id="authSubmit" type="submit">تسجيل الدخول <i data-lucide="arrow-left"></i></button>
+    </form>
+  </div>
+</main>
+
+<!-- denied -->
+<main class="auth-screen" id="denyView" hidden dir="rtl">
+  <div class="auth-card">
+    <div class="auth-brand"><span>D</span><div><b>Draftr</b><small>Platform Admin</small></div></div>
+    <div class="auth-intro"><h1>مش مسموح</h1><p id="denyText">الصفحة دي لأدمن المنصة بس. الحساب ده مش أدمن.</p></div>
+    <div class="auth-form"><button class="outline-btn" id="denyOut" style="width:100%;justify-content:center">تسجيل خروج</button></div>
+  </div>
+</main>
+
+<!-- admin app -->
+<main id="appView" hidden dir="rtl" style="min-height:100vh;background:var(--bg)">
+  <header class="topbar" style="position:sticky;top:0">
+    <div class="top-start">
+      <div class="auth-brand" style="gap:10px"><span>D</span><div><b>Draftr</b><small>Platform Admin</small></div></div>
+    </div>
+    <div class="top-actions">
+      <span class="count" id="whoami" style="color:var(--muted);font-size:12.5px"></span>
+      <a class="outline-btn" href="index.html">واجهة الشركات</a>
+      <button class="outline-btn" id="logoutBtn"><i data-lucide="log-out"></i> خروج</button>
+    </div>
+  </header>
+  <div class="page-content" id="pageContent" style="max-width:1100px;margin:0 auto;padding:26px 18px"></div>
+</main>
+
+<div class="modal" id="modal" hidden>
+  <div class="modal-card">
+    <div class="modal-head"><h3 id="modalTitle">إضافة</h3><button class="icon-btn" id="modalClose"><i data-lucide="x"></i></button></div>
+    <form id="modalForm"><div class="modal-body" id="modalBody"></div>
+      <div class="modal-foot"><button type="button" class="outline-btn" id="modalCancel">إلغاء</button><button type="submit" class="primary-btn" id="modalSave">حفظ</button></div>
+    </form>
+  </div>
+</div>
+
+<script src="config.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
+<script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
+<script src="admin.js"></script>
+</body>
+</html>
