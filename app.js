@@ -158,7 +158,7 @@
     var html = "";
     var extras = [];
     if (S.isAdmin) extras.push({ key: "platform", ar: "الشركات", en: "Companies", icon: "building-2" });
-    if (S.role === "owner" || S.role === "admin" || S.role === "manager") extras.push({ key: "members", ar: "الأعضاء", en: "Members", icon: "user-plus" });
+    if (S.role === "owner" || S.role === "admin" || S.role === "manager") extras.push({ key: "members", ar: "الحسابات", en: "Accounts", icon: "user-plus" });
     var order = ["main", "ops", "rel", "fin", "adm"];
     order.forEach(function (g) {
       html += '<div class="nav-caption' + (g === "main" ? "" : " lower") + '">' + (S.lang === "en" ? groupEn[g] : groups[g]) + "</div>";
@@ -579,7 +579,7 @@
   /* ---------- company members ---------- */
   async function renderMembers() {
     var c = client();
-    var m = { key: "members", ar: "الأعضاء", en: "Members" };
+    var m = { key: "members", ar: "الحسابات", en: "Accounts" };
     $("#crumb").textContent = label(m);
     $("#pageContent").innerHTML = heading(m, "") + '<div id="mbBody"><div class="empty-state">' + t("loading") + "</div></div>";
     icons();
@@ -588,27 +588,42 @@
       var r = await c.from("company_members").select("id,role,full_name,email,is_active,created_at").eq("company_id", S.companyId).order("created_at", { ascending: true }).limit(200);
       if (r.error) throw r.error;
       var rows = (r.data || []).map(function (x) {
-        return "<tr><td>" + esc(x.full_name || "—") + "</td><td>" + esc(x.email || "—") + '</td><td><span class="status paid">' + esc(x.role) + "</span></td><td>" + esc(String(x.created_at || "").slice(0, 10)) + "</td></tr>";
+        var opts = ["owner", "admin", "manager", "accountant", "sales", "warehouse", "viewer"].map(function (r) {
+          return '<option value="' + r + '"' + (r === x.role ? " selected" : "") + ">" + roleLabel(r) + "</option>";
+        }).join("");
+        return "<tr><td>" + esc(x.full_name || "—") + "</td><td>" + esc(x.email || "—") + '</td><td><select class="role-select" data-id="' + esc(x.id) + '"' + (x.role === "owner" ? " disabled" : "") + ">" + opts + "</select></td><td>" + esc(String(x.created_at || "").slice(0, 10)) + "</td></tr>";
       }).join("");
-      $("#mbBody").innerHTML = '<section class="panel"><div class="table-tools"><div class="table-search"><i data-lucide="search"></i><input placeholder="' + t("search") + '"></div><span class="count">' + (r.data || []).length + ' عضو</span></div>' +
+      $("#mbBody").innerHTML = '<section class="panel"><div class="table-tools"><div class="table-search"><i data-lucide="search"></i><input placeholder="' + t("search") + '"></div><span class="count">' + (r.data || []).length + ' حساب</span></div>' +
         (rows ? '<div class="table-scroll"><table><thead><tr><th>الاسم</th><th>الإيميل</th><th>الدور</th><th>تاريخ الإضافة</th></tr></thead><tbody>' + rows + "</tbody></table></div>"
               : '<div class="empty-state">لا يوجد أعضاء بعد.</div>') + "</section>";
       icons();
+      $$("#mbBody .role-select").forEach(function (sel) {
+        sel.addEventListener("change", async function () {
+          var up = await client().from("company_members").update({ role: sel.value }).eq("id", sel.getAttribute("data-id"));
+          if (up.error) { toast(up.error.message, true); render(); return; }
+          toast("تم تحديث الصلاحيات");
+        });
+      });
     } catch (err) { $("#mbBody").innerHTML = '<div class="empty-state">' + esc(err.message) + "</div>"; }
   }
 
+  function roleLabel(r) {
+    var map = { owner: "صاحب الشركة", admin: "أدمن", manager: "مدير", accountant: "محاسب", sales: "مبيعات", warehouse: "مخزن", viewer: "مشاهدة" };
+    return map[r] || r;
+  }
+
   function addMemberModal() {
-    openModal("إضافة عضو",
+    openModal("إضافة حساب",
       '<div class="grid-2"><label class="field"><span>الاسم</span><input name="full_name" required></label>' +
-      '<label class="field"><span>الدور</span><select name="role"><option value="viewer">مشاهدة</option><option value="accountant">محاسب</option><option value="sales">مبيعات</option><option value="warehouse">مخزن</option><option value="manager">مدير</option></select></label></div>' +
+      '<label class="field"><span>الصلاحيات</span><select name="role"><option value="accountant">محاسب — كل صلاحيات الحسابات</option><option value="manager">مدير</option><option value="sales">مبيعات</option><option value="warehouse">مخزن</option><option value="admin">أدمن الشركة</option><option value="viewer">مشاهدة فقط</option></select></label></div>' +
       '<label class="field"><span>الإيميل</span><input name="email" type="email" required></label>' +
-      '<p class="mini-note">هتتولد دعوة على الإيميل ده. العضو يحدد كلمة المرور ويدخل على شركتك بس.</p>',
+      '<p class="mini-note">هتتولد دعوة على الإيميل ده. صاحب الحساب يحدد كلمة المرور ويدخل على شركتك بس. تقدر تغيّر الصلاحيات بعدين من نفس الشاشة.</p>',
       async function () {
         var f = $("#modalForm");
         var body = { company_id: S.companyId, full_name: f.elements.full_name.value.trim(), email: f.elements.email.value.trim(), role: f.elements.role.value };
         var res = await callFn("invite_member", body);
         render();
-        showInviteLink("دعوة عضو جديد", res.invite_link, body.full_name + " — " + body.email);
+        showInviteLink("دعوة حساب جديد", res.invite_link, body.full_name + " — " + body.email);
       });
   }
 
