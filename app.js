@@ -641,6 +641,7 @@
 
   async function boot() {
     $("#authView").hidden = true;
+    $("#pwView").hidden = true;
     if (S.user && S.user.user_metadata && S.user.user_metadata.must_change_password) { showPasswordScreen(); return; }
     var ok = await loadCompany();
     try {
